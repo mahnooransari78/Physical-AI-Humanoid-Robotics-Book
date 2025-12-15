@@ -1,55 +1,58 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+Version change: N/A → 1.0.0
+Modified principles: N/A (new constitution)
+Added sections: All sections (new constitution)
+Removed sections: N/A
+Templates requiring updates: ⚠ Pending: .specify/templates/plan-template.md, .specify/templates/spec-template.md, .specify/templates/tasks-template.md
+Follow-up TODOs: None
+-->
+# Physical AI & Humanoid Robotics Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Simulation to Reality
+Every theoretical concept must culminate in a practical, implementable step within a humanoid robot simulation. Prioritize applied understanding over pure theory. All content must bridge the gap from digital concepts to physical robot implementation.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Code-First Pedagogy
+Each key concept is taught through executable code. For ROS 2, provide complete, minimal Python nodes. Always show the terminal output or expected topic data. Students learn by doing, not just reading.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Production-Quality Code (NON-NEGOTIABLE)
+All code examples must be production-ready snippets, ready for integration. No # TODO or [FILL LATER] comments. Code must be immediately usable in real projects without further refinement.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Technology Stack Adherence
+Maintain strict adherence to the core technology stack: ROS 2 (Humble), Gazebo (Garden), NVIDIA Isaac Sim 4.0+, Unity for high-fidelity visualization, Nav2 for navigation, OpenAI Whisper for speech recognition, and LLMs for planning. All examples must be compatible with these technologies.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Applied Examples Focus
+Use concrete examples instead of abstract concepts. Instead of "a robot can sense things," write "The simulated depth camera publishes a sensor_msgs/PointCloud2 message." All examples must reflect real-world robotics applications.
 
-### [PRINCIPLE_6_NAME]
+### VI. Docusaurus Documentation Standard
+All content must follow Docusaurus documentation structure with proper frontmatter. Repository structure: Generate all content within a docs/ directory. Each chapter is a folder (e.g., docs/02-module-1/). Maintain consistent versioning: '1.0' for the textbook.
 
+## Content Standards
 
-[PRINCIPLE__DESCRIPTION]
+### Technical Depth Requirements
+Content must be authoritative, technical, and future-focused. Write with the precision of an engineer and the vision of a researcher. Avoid academic filler and vague promises. Never explain basic Python, Git, or Linux commands as these are assumed prerequisites.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Mandatory Examples
+The textbook MUST include: A complete URDF snippet for a humanoid torso with two shoulder joints. A nav2_behavior_tree.xml snippet for a simple humanoid navigation task. A Python class (LLMPlannerNode) that calls the OpenAI Chat Completions API and formats the response. All examples must be immediately executable in the target environment.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Visual and Diagram Requirements
+Where concepts are complex (e.g., VSLAM data fusion, ROS 2 node graph), include Mermaid.js diagrams showing data flow between components. All visuals must enhance understanding of the technical content and be integrated into the Markdown documentation.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Development Workflow
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Module-Based Learning Structure
+Content follows a clear module progression: Module 1: Master the robotic nervous system (ROS 2) and define robot's physical body (URDF). Module 2: Build and interact with high-fidelity digital twin environments. Module 3: Deploy GPU-accelerated perception and navigation stacks. Module 4: Integrate vision, language, and planning into cognitive architecture.
+
+### Capstone Integration Requirement
+All modules must culminate in the "Coffee Fetch Challenge" capstone project. Each module contributes specific capabilities needed for the final autonomous humanoid task. Content must clearly connect module learning objectives to capstone project requirements.
+
+### Testing and Validation Standards
+All code examples must be tested in the target simulation environment (Gazebo/Isaac Sim). Terminal outputs and expected behaviors must be verified and documented. All implementations must pass basic functionality tests before inclusion.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+Content generation follows the Spec-Kit Plus methodology with clear separation between specification, planning, and task execution. All contributions must align with the "Simulation to Reality" philosophy. Changes to core principles require explicit approval from project maintainers. All documentation must maintain backward compatibility in terms of conceptual flow, though technical examples may evolve with technology advances.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-11 | **Last Amended**: 2025-12-11
