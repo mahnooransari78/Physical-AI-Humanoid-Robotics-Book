@@ -72,6 +72,13 @@ const sidebars: SidebarsConfig = {
         'capstone/6.1-capstone-project',
         'capstone/6.2-project-specification'
       ],
+    },
+    {
+      type: 'category',
+      label: 'AI Assistant',
+      items: [
+        'tutorial-basics/rag-chatbot'
+      ],
     }
   ],
 };

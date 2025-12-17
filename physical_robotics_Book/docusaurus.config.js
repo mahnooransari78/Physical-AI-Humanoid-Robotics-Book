@@ -34,6 +34,26 @@ const config = {
     locales: ['en'],
   },
 
+  // Development server configuration to proxy API requests to backend
+  webpack: {
+    devMiddleware: config => {
+      return config;
+    },
+  },
+
+  // Development server proxy configuration
+  devServer: {
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8000',
+        changeOrigin: true,
+        pathRewrite: {
+          '^/api': '/api', // Keep the /api path as is
+        },
+      },
+    },
+  },
+
   presets: [
     [
       'classic',
@@ -59,6 +79,8 @@ const config = {
       }),
     ],
   ],
+
+
 
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */

@@ -1,0 +1,120 @@
+# API Contract: RAG Agent Service
+
+## Base Path
+`/api/v1/rag`
+
+## Endpoints
+
+### POST /query
+**Description**: Submit a natural language query to the RAG agent
+
+**Request**:
+```json
+{
+  "query_text": "What is the optimal walking gait for humanoid robots?",
+  "session_id": "session-12345",
+  "retrieval_params": {
+    "top_k": 5,
+    "threshold": 0.5,
+    "filters": {}
+  },
+  "agent_params": {
+    "model": "gpt-4",
+    "temperature": 0.7
+  }
+}
+```
+
+**Request Validation**:
+- `query_text` is required and must be non-empty
+- `top_k` must be between 1 and 20
+- `threshold` must be between 0.0 and 1.0
+- `temperature` must be between 0.0 and 2.0
+
+**Response (200 OK)**:
+```json
+{
+  "response_text": "The optimal walking gait for humanoid robots involves...",
+  "sources": [
+    {
+      "id": "chunk-123",
+      "url": "https://example.com/doc1",
+      "similarity_score": 0.87
+    }
+  ],
+  "confidence_score": 0.92,
+  "usage_stats": {
+    "input_tokens": 150,
+    "output_tokens": 200,
+    "total_tokens": 350
+  },
+  "session_id": "session-12345"
+}
+```
+
+**Error Responses**:
+- `400 Bad Request`: Invalid request parameters
+- `401 Unauthorized`: Missing or invalid API key
+- `429 Too Many Requests`: Rate limit exceeded
+- `500 Internal Server Error`: Service error
+
+### GET /session/{session_id}
+**Description**: Retrieve session information and history
+
+**Response (200 OK)**:
+```json
+{
+  "session_id": "session-12345",
+  "created_at": "2025-12-16T10:30:00Z",
+  "last_accessed": "2025-12-16T11:45:00Z",
+  "history": [
+    {
+      "query": "What is the optimal walking gait?",
+      "response": "The optimal walking gait for humanoid robots involves...",
+      "timestamp": "2025-12-16T11:45:00Z"
+    }
+  ]
+}
+```
+
+### POST /session
+**Description**: Create a new session
+
+**Response (201 Created)**:
+```json
+{
+  "session_id": "session-new-67890",
+  "created_at": "2025-12-16T12:00:00Z"
+}
+```
+
+### DELETE /session/{session_id}
+**Description**: Delete a session and its history
+
+**Response (204 No Content)**
+
+## Common Error Format
+```json
+{
+  "error": {
+    "code": "ERROR_CODE",
+    "message": "Human-readable error message",
+    "details": "Additional error details if applicable"
+  }
+}
+```
+
+## Authentication
+All endpoints require a valid API key in the `Authorization` header:
+```
+Authorization: Bearer {api_key}
+```
+
+## Rate Limiting
+- Queries: 100 requests per minute per API key
+- Sessions: 1000 session operations per minute per API key
+
+## Headers
+- `Content-Type`: application/json
+- `Accept`: application/json
+- `User-Agent`: Required for tracking

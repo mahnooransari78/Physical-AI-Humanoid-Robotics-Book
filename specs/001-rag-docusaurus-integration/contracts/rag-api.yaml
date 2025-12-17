@@ -1,0 +1,87 @@
+openapi: 3.0.0
+info:
+  title: RAG API for Docusaurus Integration
+  version: 1.0.0
+  description: API for connecting Docusaurus book with RAG backend
+servers:
+  - url: http://localhost:8000
+    description: Development server
+  - url: https://api.example.com
+    description: Production server
+paths:
+  /api/rag:
+    post:
+      summary: Query the RAG system
+      description: Send a user query to the RAG backend and receive a response
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QueryRequest'
+      responses:
+        '200':
+          description: Successful response from RAG system
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryResponse'
+        '400':
+          description: Bad request - invalid query format
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  schemas:
+    QueryRequest:
+      type: object
+      required:
+        - query
+      properties:
+        query:
+          type: string
+          description: The user's question or query
+          example: "How do I implement inverse kinematics for a humanoid robot?"
+        sessionId:
+          type: string
+          description: Optional session identifier for conversation context
+          example: "sess_12345"
+    QueryResponse:
+      type: object
+      required:
+        - response
+      properties:
+        response:
+          type: string
+          description: The AI-generated response to the query
+          example: "Inverse kinematics for humanoid robots involves calculating joint angles..."
+        sources:
+          type: array
+          items:
+            type: string
+          description: List of source documents used in the response
+          example: ["doc_001", "doc_002"]
+        sessionId:
+          type: string
+          description: Session identifier for conversation context
+          example: "sess_12345"
+    ErrorResponse:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string
+          description: Error message
+          example: "Invalid query format"
+        code:
+          type: string
+          description: Error code
+          example: "BAD_REQUEST"

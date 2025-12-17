@@ -1,0 +1,349 @@
+openapi: 3.0.0
+info:
+  title: RAG API Contract for Frontend Integration
+  description: API contract for connecting frontend chat interface with backend RAG system
+  version: 1.0.0
+servers:
+  - url: http://localhost:8000
+    description: Local development server
+  - url: https://api.example.com
+    description: Production server
+
+paths:
+  /api/v1/rag/query:
+    post:
+      summary: Submit a query to the RAG system
+      description: Send a user query to the backend RAG system and receive an AI-generated response based on retrieved context
+      operationId: submitRagQuery
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QueryRequest'
+            example:
+              query_text: "What is the optimal walking gait for humanoid robots?"
+              session_id: "session-abc123"
+              retrieval_params:
+                top_k: 3
+                threshold: 0.5
+                filters: {}
+              agent_params:
+                model: "gpt-4"
+                temperature: 0.7
+      responses:
+        '200':
+          description: Successful response from the RAG agent
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentResponse'
+              example:
+                response_text: "The optimal walking gait for humanoid robots involves..."
+                sources:
+                  - id: "chunk-123"
+                    url: "https://example.com/robotics/walking-mechanics"
+                    similarity_score: 0.85
+                confidence_score: 0.92
+                usage_stats:
+                  input_tokens: 150
+                  output_tokens: 200
+                  total_tokens: 350
+                  processing_time_ms: 2500
+                quality_metrics:
+                  overall_quality_score: 0.87
+                  content_utilization: 0.75
+                  query_alignment: 0.92
+                  response_coherence_score: 0.88
+                  factual_consistency_score: 0.85
+        '400':
+          description: Bad request - invalid query parameters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized - authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Service unavailable - required service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/rag/health:
+    get:
+      summary: Health check for the RAG service
+      description: Check if the RAG service and its dependencies are operational
+      operationId: getRagHealth
+      responses:
+        '200':
+          description: Health check successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+        '500':
+          description: Health check failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/rag/qdrant-health:
+    get:
+      summary: Health check for the Qdrant service
+      description: Check if the Qdrant vector database is operational
+      operationId: getQdrantHealth
+      responses:
+        '200':
+          description: Qdrant health check successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QdrantHealthResponse'
+        '500':
+          description: Qdrant health check failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    QueryRequest:
+      type: object
+      required:
+        - query_text
+      properties:
+        query_text:
+          type: string
+          description: The natural language query from the user
+          minLength: 1
+          maxLength: 1000
+          example: "What is the optimal walking gait for humanoid robots?"
+        session_id:
+          type: string
+          description: Identifier for maintaining conversation context
+          nullable: true
+          example: "session-abc123"
+        retrieval_params:
+          type: object
+          properties:
+            top_k:
+              type: number
+              description: Number of results to retrieve
+              minimum: 1
+              maximum: 20
+              default: 5
+            threshold:
+              type: number
+              description: Similarity threshold for filtering
+              minimum: 0.0
+              maximum: 1.0
+              default: 0.5
+            filters:
+              type: object
+              description: Metadata filters to apply during retrieval
+              additionalProperties: true
+          default:
+            top_k: 5
+            threshold: 0.5
+            filters: {}
+        agent_params:
+          type: object
+          properties:
+            model:
+              type: string
+              description: OpenAI model to use
+              default: "gpt-4"
+            temperature:
+              type: number
+              description: Temperature for response generation
+              minimum: 0.0
+              maximum: 2.0
+              default: 0.7
+          default:
+            model: "gpt-4"
+            temperature: 0.7
+
+    AgentResponse:
+      type: object
+      required:
+        - response_text
+        - sources
+        - confidence_score
+        - usage_stats
+      properties:
+        response_text:
+          type: string
+          description: The agent's generated response
+          example: "The optimal walking gait for humanoid robots involves..."
+        sources:
+          type: array
+          items:
+            type: object
+            required:
+              - id
+              - url
+              - similarity_score
+            properties:
+              id:
+                type: string
+                description: Unique identifier for the source chunk
+                example: "chunk-123"
+              url:
+                type: string
+                description: Source URL where the content originated
+                format: uri
+                example: "https://example.com/robotics/walking-mechanics"
+              similarity_score:
+                type: number
+                description: Similarity score of the source to the query
+                minimum: 0.0
+                maximum: 1.0
+                example: 0.85
+        confidence_score:
+          type: number
+          description: Confidence level of the response
+          minimum: 0.0
+          maximum: 1.0
+          example: 0.92
+        usage_stats:
+          type: object
+          properties:
+            input_tokens:
+              type: number
+              description: Number of input tokens processed
+              example: 150
+            output_tokens:
+              type: number
+              description: Number of output tokens generated
+              example: 200
+            total_tokens:
+              type: number
+              description: Total number of tokens processed
+              example: 350
+            processing_time_ms:
+              type: number
+              description: Processing time in milliseconds
+              example: 2500
+        quality_metrics:
+          type: object
+          properties:
+            overall_quality_score:
+              type: number
+              description: Overall quality score of the response
+              minimum: 0.0
+              maximum: 1.0
+              example: 0.87
+            content_utilization:
+              type: number
+              description: How well the response utilizes the provided context
+              minimum: 0.0
+              maximum: 1.0
+              example: 0.75
+            query_alignment:
+              type: number
+              description: How well the response addresses the original query
+              minimum: 0.0
+              maximum: 1.0
+              example: 0.92
+            response_coherence_score:
+              type: number
+              description: Coherence score of the response text
+              minimum: 0.0
+              maximum: 1.0
+              example: 0.88
+            factual_consistency_score:
+              type: number
+              description: How factually consistent the response is with context
+              minimum: 0.0
+              maximum: 1.0
+              example: 0.85
+
+    ErrorResponse:
+      type: object
+      required:
+        - detail
+      properties:
+        detail:
+          type: string
+          description: Error message
+          example: "Invalid query parameters: Query must be at least 3 characters long"
+
+    HealthResponse:
+      type: object
+      required:
+        - status
+        - details
+        - service
+      properties:
+        status:
+          type: string
+          enum: [healthy, unhealthy]
+          description: Overall health status
+          example: "healthy"
+        details:
+          type: object
+          description: Detailed health information
+          properties:
+            qdrant_service:
+              type: boolean
+              description: Health status of Qdrant service
+              example: true
+            openai_service:
+              type: boolean
+              description: Health status of OpenAI service
+              example: true
+            overall_status:
+              type: boolean
+              description: Overall system status
+              example: true
+        service:
+          type: string
+          description: Name of the service
+          example: "rag-agent"
+
+    QdrantHealthResponse:
+      type: object
+      required:
+        - status
+        - connected
+        - service
+      properties:
+        status:
+          type: string
+          enum: [healthy, unhealthy]
+          description: Health status of Qdrant service
+          example: "healthy"
+        connected:
+          type: boolean
+          description: Whether Qdrant is connected
+          example: true
+        collection_info:
+          type: object
+          description: Information about the Qdrant collection
+          properties:
+            exists:
+              type: boolean
+              description: Whether the collection exists
+              example: true
+            points_count:
+              type: number
+              description: Number of points in the collection
+              example: 1000
+        service:
+          type: string
+          description: Name of the service
+          example: "qdrant"

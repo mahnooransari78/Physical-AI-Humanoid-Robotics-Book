@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir \"C:\\Users\\AK\\Desktop\\project 7\\Robotic_Book\\backend\" /s)",
+      "Bash(powershell.exe -Command \"Test-Path ''C:\\Users\\AK\\Desktop\\project 7\\Robotic_Book\\backend\\requirements.txt''\")",
+      "Bash(powershell.exe -Command \"Test-Path ''C:\\Users\\AK\\Desktop\\project 7\\Robotic_Book\\backend\\pyproject.toml''\")",
+      "Bash(powershell.exe -ExecutionPolicy Bypass -File \".specify/scripts/powershell/check-prerequisites.ps1\" -Json -RequireTasks -IncludeTasks)",
+      "Bash(powershell.exe -Command \"Set-Content -Path ''C:\\Users\\AK\\Desktop\\project 7\\Robotic_Book\\backend\\src\\config\\settings.py'' -Value ''''\")",
+      "Bash(powershell.exe -Command \"Set-Content -Path ''C:\\Users\\AK\\Desktop\\project 7\\Robotic_Book\\backend\\src\\lib\\error_handlers.py'' -Value ''''\")",
+      "Bash(powershell.exe -Command \"Test-Path ''C:\\Users\\AK\\Desktop\\project 7\\Robotic_Book\\specs\\001-rag-agent-openai-sdk\\checklists''\")",
+      "Bash(.specify/scripts/bash/create-new-feature.sh \"Connect Backend RAG API with Frontend\n\nTarget audience: Full-stack engineers\nFocus: Integrate backend endpoints with frontend interface to enable interactive RAG chatbot\n\nSuccess criteria:\n- Frontend can send queries to FastAPI backend\n- Backend returns responses from RAG agent\n- UI displays responses correctly\n- End-to-end test: user query → backend → agent → frontend display\" --number 1 --short-name \"rag-frontend-integration\")",
+      "Bash(powershell -ExecutionPolicy Bypass -File \".specify/scripts/powershell/setup-plan.ps1\" -Json)",
+      "Bash(.specify/scripts/powershell/check-prerequisites.ps1 -Json)",
+      "Bash(find . -name \"*.py\" -exec grep -l \"rag\" {} ;)"
+    ]
+  }
+}
